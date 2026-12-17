@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.598 --> 00:00:02.906
+Um censo, com vários scanners,
+
+00:00:02.906 --> 00:00:05.897
+das imagens-base de sistema operacional do Docker Hub.
+
+00:00:07.734 --> 00:00:10.304
+Uma base menor não é uma base mais segura.
+
+00:00:10.881 --> 00:00:17.033
+A idade da imagem pesa mais que o número de pacotes, 0,44 contra 0,15.
+
+00:00:18.268 --> 00:00:23.448
+Foram 5.606 imagens únicas, de 20 distribuições Linux,
+
+00:00:23.448 --> 00:00:26.403
+passadas por 14 scanners de código aberto.
+
+00:00:27.626 --> 00:00:32.756
+Imagens com menos de seis meses têm, em média, 289 achados.
+
+00:00:33.333 --> 00:00:36.264
+Com mais de quatro anos, 1.118.
+
+00:00:36.843 --> 00:00:39.148
+O tamanho aponta no sentido contrário.
+
+00:00:40.392 --> 00:00:43.587
+Os scanners de vulnerabilidades quase não concordam.
+
+00:00:44.164 --> 00:00:49.246
+Pelo índice de Jaccard, de zero a um, o melhor par chega a 0,36.
+
+00:00:50.470 --> 00:00:56.069
+Os scanners marcam 83% das imagens por segredos e 85% por malware,
+
+00:00:56.107 --> 00:01:01.117
+mas nenhuma das 1.100 detecções conferidas à mão, nos dois casos, era verdadeira.
+
+00:01:02.348 --> 00:01:06.733
+Na prática, prefira bases recentes e mantidas, e combine scanners.
+
+00:01:07.310 --> 00:01:09.652
+O pipeline e os dados são abertos.

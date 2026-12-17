@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link preview card (1200x630), rendered into og.png</title>
+<link rel="icon" href="favicon-32.png" type="image/png">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { display: grid; grid-template-columns: 480px 1fr; }
+  .cartao-texto { padding: 52px 0 40px 56px; display: flex; flex-direction: column; justify-content: center; gap: 14px; position: relative; z-index: 2; }
+  .cartao-texto .sobretitulo { margin: 0; text-align: left; }
+  .cartao-texto h1 { font-size: 37px; text-align: left; margin: 0; max-width: none; line-height: 1.1; }
+  .cartao-texto .lema { margin: 0; text-align: left; font-size: 23px; }
+  .cartao-texto .lema::before, .cartao-texto .lema::after { display: none; }
+  .cartao-autores { margin: 6px 0 0; font-size: 18px; color: var(--sepia); }
+  .cartao-marca { display: flex; align-items: center; gap: 10px; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 10px; }
+  .moldura { position: absolute; inset: 14px; border: 1px solid var(--regua); outline: 1px solid var(--regua); outline-offset: -6px; pointer-events: none; z-index: 3; }
+  .palco-og { position: relative; padding: 0 40px 0 30px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .col3 { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+  .col3 > div { display: flex; flex-direction: column; align-items: center; gap: 2px; line-height: 1.15; }
+  .col3 code { font-family: var(--mono); font-size: 17px; padding: 0.05em 0.6em; border: 1px solid var(--regua); border-radius: 3px; background: rgba(255, 255, 250, 0.6); color: var(--nanquim); }
+  .col3 i { font-size: 17px; color: var(--sepia); }
+  .col3 .grande { font-size: 34px; font-weight: 600; font-style: normal; color: var(--vermelho); font-variant-numeric: lining-nums; line-height: 1.1; }
+  .cabeca { margin-bottom: 6px; }
+  .rodape-cena { margin-top: 2px; }
+  #cena { display: block; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<div class="moldura"></div>
+<div class="cartao-texto">
+  <p class="sobretitulo">SBSeg 2026</p>
+  <h1>A Multi-Scanner Census of the Linux Operating-System Base Images of Docker&nbsp;Hub</h1>
+  <p class="lema">A smaller base is not a safer one.</p>
+  <p class="cartao-autores">Cristhian Kapelinski, Diego Kreutz</p>
+  <p class="cartao-marca"><img src="assets/logos/marca.png" alt="" width="30" height="30"> ChimangoScan</p>
+</div>
+<div class="palco-og">
+  <div class="col3 cabeca">
+    <div><code>busybox</code><i>1 package</i></div>
+    <div><code>debian</code><i>fewer packages than Mageia</i></div>
+    <div><code>mageia</code><i>around 250 packages</i></div>
+  </div>
+  <svg id="cena" viewBox="0 0 972 238" aria-hidden="true"></svg>
+  <div class="col3 rodape-cena">
+    <div><span class="grande">a handful</span><i>of findings</i></div>
+    <div><span class="grande">329</span><i>critical and high per image</i></div>
+    <div><span class="grande">about a dozen</span><i>findings</i></div>
+  </div>
+</div>
+<script>
+  // The same drawing as the opening figure, at its end state and without motion (js/cap-abertura.js).
+  const TINTA = '18, 84, 90', INK = '#12545a', CLARA = '#6f9290', VERM = '#b0262b', PAPEL = '#f6f5ee';
+  const C = 9, P = 10.3, PAD = 6, YB = 116, CX = 180;
+  const BIN = { l: 30, r: 330, base: 234, top: 141 };
+  const R = 4.1, DX = 9, DY = 7.8;
+  const CAIXAS = [{ cols: 1, rows: 1, n: 1, dots: 5 }, { cols: 15, rows: 10, n: 150, dots: 329 }, { cols: 25, rows: 10, n: 250, dots: 12 }];
+  let out = '';
+  CAIXAS.forEach((c, i) => {
+    const wIn = c.cols * P - (P - C), hIn = c.rows * P - (P - C);
+    const fx = CX - wIn / 2 - PAD, fy = YB - hIn - 2 * PAD, fw = wIn + 2 * PAD, fh = hIn + 2 * PAD;
+    let g = `<g transform="translate(${i * 322 - 12} 0)">`;
+    for (let n = 0; n < c.n; n++) {
+      const col = n % c.cols, lin = Math.floor(n / c.cols);
+      g += `<rect x="${(CX - wIn / 2 + col * P).toFixed(1)}" y="${(YB - PAD - (lin + 1) * P + (P - C)).toFixed(1)}" width="${C}" height="${C}" fill="rgba(${TINTA}, 0.15)" stroke="rgba(${TINTA}, 0.66)" stroke-width="0.8"/>`;
+    }
+    g += `<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="none" stroke="${INK}" stroke-width="1.9"/>`;
+    g += `<rect x="${fx + 2.6}" y="${fy + 2.6}" width="${fw - 5.2}" height="${fh - 5.2}" fill="none" stroke="${CLARA}" stroke-width="0.9"/>`;
+    let barras = '';
+    for (let x = 34; x <= 326; x += 8) barras += `M${x} ${YB + 1} V${YB + 7}`;
+    g += `<path d="M30 ${YB} H330 M30 ${YB + 7} H330 ${barras}" fill="none" stroke="${INK}" stroke-width="1.3"/>`;
+    g += `<path d="M${BIN.l} ${BIN.top} V${BIN.base - 5} Q${BIN.l} ${BIN.base} ${BIN.l + 5} ${BIN.base} H${BIN.r - 5} Q${BIN.r} ${BIN.base} ${BIN.r} ${BIN.base - 5} V${BIN.top}" fill="none" stroke="${INK}" stroke-width="1.9"/>`;
+    g += `<path d="M${BIN.l - 3.5} ${BIN.top} V${BIN.base - 3} Q${BIN.l - 3.5} ${BIN.base + 3.5} ${BIN.l + 1} ${BIN.base + 3.5} H${BIN.r - 1} Q${BIN.r + 3.5} ${BIN.base + 3.5} ${BIN.r + 3.5} ${BIN.base - 3} V${BIN.top}" fill="none" stroke="${CLARA}" stroke-width="0.9"/>`;
+    const lugares = [];
+    for (let r = 0; lugares.length < c.dots; r++) {
+      const par = r % 2 === 0, cnt = par ? 32 : 31, y = BIN.base - 1 - R - r * DY, row = [];
+      for (let k = 0; k < cnt; k++) row.push({ x: BIN.l + 5 + (par ? 0 : DX / 2) + k * DX, y });
+      row.sort((a, b) => Math.abs(a.x - CX) - Math.abs(b.x - CX) || a.x - b.x);
+      lugares.push(...row);
+    }
+    for (let n = 0; n < c.dots; n++) g += `<circle cx="${lugares[n].x.toFixed(1)}" cy="${lugares[n].y.toFixed(1)}" r="${R - 0.2}" fill="${VERM}" stroke="${PAPEL}" stroke-width="0.9"/>`;
+    out += g + '</g>';
+  });
+  document.getElementById('cena').innerHTML = out;
+</script>
+</body>
+</html>

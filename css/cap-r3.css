@@ -1,0 +1,130 @@
+/* Result 3, twelve crates on ropes, one of them stays behind, six repositories and a tombstone for centos. */
+figure[data-cap="r3"] { min-width: 0; }
+.r3 {
+  container-type: inline-size;
+  position: relative; padding: clamp(14px, 1.8vw, 26px);
+  border: 1px solid var(--nanquim); outline: 1px solid var(--regua); outline-offset: -7px;
+  background: rgba(255, 252, 244, 0.36);
+}
+.r3-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.r3-tit { margin: 0; font-size: 0.8em; font-weight: 600; font-variant: small-caps; letter-spacing: 0.12em; color: var(--sepia); }
+.r3-replay {
+  display: inline-flex; align-items: center; gap: 0.4em; flex: none;
+  font: inherit; font-size: 0.74em; line-height: 1; padding: 0.45em 0.8em;
+  background: var(--papel); border: 1px solid var(--regua); color: var(--sepia); border-radius: 3px; cursor: pointer;
+}
+.r3-replay:hover { color: var(--nanquim); border-color: var(--nanquim); }
+
+/* the crates */
+.r3-cena { position: relative; padding: 1.8em 0 1.5em; }
+.r3-motor { position: absolute; left: 2.5%; top: 0.5em; margin: 0; display: flex; align-items: center; gap: 0.45em; font-size: 0.8em; font-style: italic; color: var(--sepia); }
+.r3-motor-i { display: inline-flex; color: var(--nanquim); }
+.r3-pal { position: relative; }
+.r3-svgw { position: relative; }
+.r3-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.r3-trilho { fill: none; stroke: var(--nanquim); stroke-width: 5.2; stroke-linecap: round; }
+.r3-trilho2 { fill: none; stroke: var(--papel); stroke-width: 1.5; stroke-linecap: round; }
+.r3-prat { fill: none; stroke: var(--nanquim); stroke-width: 1.8; }
+.r3-chao { opacity: 0.42; }
+.r3-polia { fill: var(--papel); stroke: var(--nanquim); stroke-width: 1.6; }
+.r3-cx { cursor: default; outline: none; }
+.r3-corda { fill: none; stroke: var(--sepia); stroke-width: 1.2; stroke-linecap: round; }
+.r3-corda.r3-taut { stroke: var(--vermelho); stroke-width: 1.9; }
+.r3-hit { fill: transparent; }
+.r3-c1 { fill: var(--papel); stroke: var(--nanquim); stroke-width: 1.9; transition: stroke-width 0.15s; }
+.r3-c2 { fill: none; stroke: var(--sepia-clara); stroke-width: 0.9; }
+.r3-c3 { fill: none; stroke: var(--sepia); stroke-width: 0.9; opacity: 0.8; }
+.r3-tique { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.r3-tique circle { fill: var(--nanquim); stroke: var(--papel); stroke-width: 1.5; }
+.r3-tique path { fill: none; stroke: var(--papel); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.r3-ruim .r3-c1 { stroke: var(--vermelho); }
+.r3-hach { opacity: 0; }
+.r3-xis { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.r3-xis path { fill: none; stroke: var(--vermelho); stroke-width: 3.4; stroke-linecap: round; }
+.r3-cx.r3-quente .r3-c1, .r3-cx:focus-visible .r3-c1 { stroke-width: 3.2; }
+.r3-cx:focus-visible .r3-c1 { stroke: var(--vermelho); }
+.r3-cx:focus-visible .r3-hit { stroke: var(--vermelho); stroke-width: 1.6; stroke-dasharray: 3 3; }
+
+.r3-oito { position: absolute; left: 4%; top: 47%; width: 50%; margin: 0; display: flex; align-items: center; gap: 0.7em; opacity: 0; transition: opacity 0.5s; pointer-events: none; }
+.r3-oito b { font-size: 2.5em; line-height: 1; font-weight: 600; color: var(--vermelho); font-variant-numeric: lining-nums tabular-nums; }
+.r3-oito span { font-size: 0.86em; line-height: 1.25; font-style: italic; color: var(--sepia); }
+.r3-on-oito .r3-oito { opacity: 1; }
+.r3-selo { position: absolute; top: 100%; margin: 0.25em 0 0; translate: -50% 0; white-space: nowrap; font-family: var(--mono); font-size: 0.72em; color: var(--vermelho); opacity: 0; transition: opacity 0.5s; }
+.r3-on-selo .r3-selo { opacity: 1; }
+
+/* second row */
+.r3-linha2 { display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 34%, 290px); gap: clamp(16px, 2.6vw, 44px); align-items: start; margin-top: 0.4em; padding-top: clamp(12px, 1.6vw, 22px); border-top: 1px solid var(--regua); }
+.r3-reposT { margin: 0 0 0.3em; font-size: 0.8em; font-style: italic; color: var(--sepia); }
+.r3-eixo { display: grid; grid-template-columns: 5.5em minmax(0, 1fr) 6em; gap: 0.6em; padding: 0 0.3em; height: 1.1em; }
+.r3-et { position: relative; font-size: 0.7em; color: var(--sepia); font-variant-numeric: lining-nums tabular-nums; }
+.r3-et span { position: absolute; top: 0; translate: -50% 0; line-height: 1; }
+.r3-et span:first-child { translate: 0 0; }
+.r3-et span:last-child { translate: -100% 0; }
+.r3-lista { list-style: none; margin: 0; padding: 0; }
+.r3-r {
+  display: grid; grid-template-columns: 5.5em minmax(0, 1fr) 6em; align-items: center; gap: 0.6em;
+  width: 100%; margin: 0; padding: 0.4em 0.3em; background: transparent; border: 0; border-radius: 3px;
+  font: inherit; color: inherit; text-align: left; cursor: default;
+}
+.r3-r:focus-visible { outline: 2px solid var(--vermelho); outline-offset: 1px; }
+.r3-r.r3-quente { background: rgba(var(--tinta-rgb), 0.07); }
+.r3-rn { font-family: var(--mono); font-size: 0.8em; background: none; padding: 0; color: var(--nanquim); text-align: right; }
+.r3-rt {
+  position: relative; display: block; height: 1.35em; border-left: 1.5px solid var(--nanquim); border-right: 1px dotted var(--regua);
+  background: linear-gradient(to right, transparent calc(50% - 0.5px), var(--regua) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+}
+.r3-rt::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; border-bottom: 1px dotted var(--regua); }
+.r3-rb {
+  --w: 0%; position: absolute; left: 0; top: 0.22em; bottom: 0.22em; width: var(--w); z-index: 1;
+  background: repeating-linear-gradient(115deg, var(--vermelho) 0 1.6px, transparent 1.6px 4.4px), rgba(176, 38, 43, 0.09);
+  border: 1.4px solid var(--vermelho); border-left: 0;
+}
+.r3-mais::after {
+  content: ""; position: absolute; left: 100%; top: -1.4px; bottom: -1.4px; width: 2.6em;
+  background: repeating-linear-gradient(115deg, var(--vermelho) 0 1.6px, transparent 1.6px 4.4px);
+  -webkit-mask-image: linear-gradient(to right, #000, transparent); mask-image: linear-gradient(to right, #000, transparent);
+}
+.r3-menos { min-width: 3px; }
+.r3-rf { font-size: 0.86em; font-style: italic; color: var(--nanquim); line-height: 1.15; opacity: 0; }
+.r3-r.r3-quente .r3-rn, .r3-r.r3-quente .r3-rf { color: var(--vermelho); }
+
+/* the tombstone of centos */
+.r3-lapide { --ea: 0; --ee: 0; --pa: 0; --ra: 0; position: relative; max-width: 300px; width: 100%; justify-self: center; aspect-ratio: 200 / 250; border-radius: 4px; }
+.r3-lapide:focus-visible { outline: 2px solid var(--vermelho); outline-offset: 3px; }
+.r3-tumba { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.r3-tumba path { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.r3-t1 { stroke: var(--nanquim); stroke-width: 1.9; }
+.r3-t2 { stroke: var(--sepia-clara); stroke-width: 0.9; }
+.r3-t3 { stroke: var(--nanquim); stroke-width: 1.8; }
+.r3-t4 { opacity: 0; }
+.r3-ins { position: absolute; left: 12%; right: 12%; top: 30%; bottom: 8%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.r3-in { font-family: var(--mono); font-size: 1.1em; padding: 0.05em 0.6em; border: 1px solid var(--regua); border-radius: 3px; background: rgba(255, 255, 250, 0.6); color: var(--nanquim); background-clip: padding-box; }
+.r3-eol { margin: 0.9em 0 0; opacity: var(--ea); }
+.r3-eol span { display: inline-block; white-space: nowrap; padding: 0.15em 0.55em; border: 1.6px solid var(--vermelho); border-radius: 3px; color: var(--vermelho); font-size: 0.66em; font-weight: 600; letter-spacing: 0.03em; line-height: 1.2; transform: rotate(-4deg) scale(var(--ee)); }
+.r3-puxadas { margin: 1em 0 0; opacity: var(--pa); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 0.35em; line-height: 1.15; }
+.r3-puxadas b { font-size: 2em; font-weight: 600; color: var(--nanquim); font-variant-numeric: lining-nums tabular-nums; }
+.r3-puxadas span { font-size: 0.95em; font-style: italic; color: var(--sepia); }
+.r3-rank { margin: 0.5em 0 0; max-width: 16em; font-size: 0.7em; font-style: italic; color: var(--sepia); line-height: 1.25; opacity: var(--ra); }
+.r3-lapide.r3-quente .r3-in { border-color: var(--vermelho); }
+
+.r3-pe { display: flex; align-items: flex-start; gap: 18px; margin-top: 0.9em; padding-top: 0.55em; border-top: 1px solid var(--regua); }
+.r3-leitura { flex: 1; min-height: 2.8em; margin: 0; font-size: 0.88em; line-height: 1.4; font-style: italic; color: var(--sepia); }
+.r3-leitura.r3-viva { color: var(--nanquim); font-style: normal; }
+.r3-esq { margin: 0.2em 0 0; font-size: 0.72em; color: var(--sepia); white-space: nowrap; }
+.r3-esq b { font-weight: 600; font-variant: small-caps; letter-spacing: 0.1em; padding: 0.05em 0.55em; border: 1px solid var(--regua); border-radius: 3px; }
+
+@container (max-width: 600px) {
+  .r3-linha2 { grid-template-columns: 1fr; }
+  .r3-oito { position: static; width: auto; margin: 1.9em 0 0.2em; }
+  .r3-oito b { font-size: 2em; }
+  .r3-r { grid-template-columns: 5.2em minmax(0, 1fr) 5.4em; }
+  .r3-eixo { grid-template-columns: 5.2em minmax(0, 1fr) 5.4em; }
+  .r3-rf { font-size: 0.78em; }
+  .r3-lapide { max-width: 260px; }
+}
+@container (min-width: 601px) and (max-width: 740px) {
+  .r3-linha2 { grid-template-columns: minmax(0, 1fr) 230px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r3-oito, .r3-selo { opacity: 1; transition: none; }
+}
